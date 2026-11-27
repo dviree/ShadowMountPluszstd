@@ -55,4 +55,6 @@ always produce errors, so only new diagnostics matter.
 - New config keys must be added to `sm_config_keys[]` in `src/sm_config_file.c`
   (section/key → internal name) or they are silently ignored in the INI format,
   and parsed in `src/sm_config_mount.c`. Add a check to `tests/test_runtime_config.c`.
+- PS5 libc lacks some GNU extensions (e.g. `memmem`): host tests pass but the PS5 link fails.
+  Avoid them or check `.github/workflows/ps5.yml` CI (the only real PS5 build).
 - `config.ini.example` and `web/index.html` are embedded into the binary as assets.

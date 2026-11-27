@@ -5,6 +5,8 @@ Found bugs, stubs, ideas and multi-session work. Keep `> RESUME HERE` current.
 > **RESUME HERE**
 > - Last done: Trail-code wired into Claude Code (`trail init --agents claude`): SessionStart
 >   hook in `.claude/settings.json`, `.trail/` committed (learnings go to `.trail/learnings/`).
+> - 2026-11-27: CI fixed: workflow uses apt CMake 3.28 (runner CMake 4.5 broke json-c configure);
+>   `sm_file_is_ampr_ng` no longer uses memmem (missing in PS5 libc, link error). Verify CI is green.
 > - 2026-11-27: merged drakmor/1.7 up to `0b56a1c` (pt-BR translation fix); host tests pass.
 > - Daily drakmor sync routine `trig_0111Hk6SaZPNxxerHwwTd5mw` was disabled on 2026-11-24 at
 >   the user's request (kept stored, can be re-enabled). Check drakmor `1.7` manually.
@@ -28,6 +30,7 @@ Found bugs, stubs, ideas and multi-session work. Keep `> RESUME HERE` current.
 - Show the detected AMPR runtime (upstream / ng, version) per game in the web UI.
 
 ## Done
+- 2026-11-27: CI: distro CMake in `.github/workflows/ps5.yml`; replaced memmem in `src/sm_filesystem.c`.
 - 2026-11-27: Merged drakmor/1.7 `0b56a1c` (Brazilian Portuguese translation fix).
 - 2026-11-10: `trail init --agents claude` run; `.claude/settings.json` + `.trail/` committed.
 - 2026-11-10: Trail-code v0.29.0 code map built (136 files, 2414 symbols, 3266 edges);

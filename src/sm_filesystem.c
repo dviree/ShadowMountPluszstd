@@ -1710,6 +1710,24 @@ bool shutdown_title_mounts(void) {
   return all_released;
 }
 
+// The PS5 libc has no memmem(), so search with memchr()/memcmp() instead.
+static bool buffer_contains(const char *haystack, size_t length,
+                            const char *needle, size_t needle_length) {
+  if (needle_length == 0)
+    return true;
+  const char *cursor = haystack;
+  const char *end = haystack + length;
+  while ((size_t)(end - cursor) >= needle_length) {
+    cursor = memchr(cursor, needle[0], (size_t)(end - cursor) - needle_length + 1);
+    if (!cursor)
+      return false;
+    if (memcmp(cursor, needle, needle_length) == 0)
+      return true;
+    ++cursor;
+  }
+  return false;
+}
+
 // ampr-emu-ng embeds "ampr-emu-ng <version>" so tools can tell it from
 // upstream ampr_emu builds that share the libSceAmpr.sprx file name.
 // Returns 1 for ampr-emu-ng, 0 otherwise, -1 on read errors.
@@ -1736,7 +1754,7 @@ int sm_file_is_ampr_ng(const char *path) {
       break;
     }
     size_t length = kept + (size_t)received;
-    if (memmem(buffer, length, marker, MARKER_LEN)) {
+    if (buffer_contains(buffer, length, marker, MARKER_LEN)) {
       found = 1;
       break;
     }
