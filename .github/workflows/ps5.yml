@@ -64,6 +64,18 @@ jobs:
             xxd \
             zip
 
+      - name: Use the distribution CMake
+        run: |
+          # The runner image's /usr/local/bin/cmake (4.5) fails CMake's compiler
+          # ABI check with the PS5 toolchain while configuring json-c. Put the
+          # apt-installed CMake first in PATH for every later step.
+          mkdir -p "$RUNNER_TEMP/cmake-bin"
+          for tool in cmake ctest cpack; do
+            ln -sf "/usr/bin/$tool" "$RUNNER_TEMP/cmake-bin/$tool"
+          done
+          echo "$RUNNER_TEMP/cmake-bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/cmake-bin/cmake" --version
+
       - name: Configure pacman for locally built packages
         run: |
           sudo install -d -m 755 /var/lib/pacman/local /var/cache/pacman/pkg
