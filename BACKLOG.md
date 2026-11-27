@@ -6,7 +6,7 @@ Found bugs, stubs, ideas and multi-session work. Keep `> RESUME HERE` current.
 > - Last done: Trail-code wired into Claude Code (`trail init --agents claude`): SessionStart
 >   hook in `.claude/settings.json`, `.trail/` committed (learnings go to `.trail/learnings/`).
 > - 2026-11-27: CI fixed: workflow uses apt CMake 3.28 (runner CMake 4.5 broke json-c configure);
->   `sm_file_is_ampr_ng` no longer uses memmem (missing in PS5 libc, link error). Verify CI is green.
+>   `sm_file_is_ampr_ng` no longer uses memmem (missing in PS5 libc, link error). PS5 CI green (run 7, `6fe26e5`).
 > - 2026-11-27: merged drakmor/1.7 up to `0b56a1c` (pt-BR translation fix); host tests pass.
 > - Daily drakmor sync routine `trig_0111Hk6SaZPNxxerHwwTd5mw` was disabled on 2026-11-24 at
 >   the user's request (kept stored, can be re-enabled). Check drakmor `1.7` manually.
@@ -16,7 +16,7 @@ Found bugs, stubs, ideas and multi-session work. Keep `> RESUME HERE` current.
 ## Open / to verify
 - [ ] Cloud sessions need `trail` installed each time (environment setup script:
   `npm install -g @trailhq/trail-code`); the hook is a silent no-op without it.
-- [ ] PS5 build + on-console test of the ampr-emu-ng merge (not possible in cloud container).
+- [ ] On-console test of the ampr-emu-ng merge (PS5 build passes in CI; download the artifact from the run).
 - [ ] Web UI / API don't expose `ampr_update_url` / `ampr_ng_update_url`; only `auto_update_ampr`.
   Consider adding to settings API (`docs/api.md`, `docs/openapi.yaml`, `web/index.html`).
 - [ ] `docs/openapi.yaml` `auto_update_ampr` description doesn't mention ampr-emu-ng.
