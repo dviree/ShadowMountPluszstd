@@ -1,7 +1,7 @@
 # SNAPSHOT.md
 
 Architecture blueprint of ShadowMountPlus (zstd fork). Read this first instead of scanning
-the repo. Last updated: 2026-11-10 (Trail-code map added).
+the repo. Last updated: 2026-11-27 (synced with drakmor/1.7 `0b56a1c`).
 
 ## What it is
 Background payload (`shadowmountplus.elf`) for jailbroken PS5: discovers PS4/PS5 game

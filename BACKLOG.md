@@ -5,6 +5,7 @@ Found bugs, stubs, ideas and multi-session work. Keep `> RESUME HERE` current.
 > **RESUME HERE**
 > - Last done: Trail-code wired into Claude Code (`trail init --agents claude`): SessionStart
 >   hook in `.claude/settings.json`, `.trail/` committed (learnings go to `.trail/learnings/`).
+> - 2026-11-27: merged drakmor/1.7 up to `0b56a1c` (pt-BR translation fix); host tests pass.
 > - Daily drakmor sync routine `trig_0111Hk6SaZPNxxerHwwTd5mw` was disabled on 2026-11-24 at
 >   the user's request (kept stored, can be re-enabled). Check drakmor `1.7` manually.
 > - Next: build on PS5 with the SDK and test a zstd game with ampr-emu-ng in `fakelib/`
@@ -19,11 +20,15 @@ Found bugs, stubs, ideas and multi-session work. Keep `> RESUME HERE` current.
 - [ ] `docs/openapi.yaml` `auto_update_ampr` description doesn't mention ampr-emu-ng.
 
 
+- [ ] `tools/verify_l10n.py` fails upstream too: `SM_L10N_RECURSIVE_SCAN_DEPRECATED` is in
+  every `include/lang/*.inc` but no longer used by the code (drakmor's, not ours).
+
 ## Ideas
 - Keep in sync with upstream `drakmor/ShadowMountPlus` `1.7` and quer3q's `ampr-emu-ng` branch.
 - Show the detected AMPR runtime (upstream / ng, version) per game in the web UI.
 
 ## Done
+- 2026-11-27: Merged drakmor/1.7 `0b56a1c` (Brazilian Portuguese translation fix).
 - 2026-11-10: `trail init --agents claude` run; `.claude/settings.json` + `.trail/` committed.
 - 2026-11-10: Trail-code v0.29.0 code map built (136 files, 2414 symbols, 3266 edges);
   `graft/` git-ignored, `.ignore` keeps it searchable.
