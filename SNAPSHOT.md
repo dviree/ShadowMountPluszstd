@@ -1,13 +1,13 @@
 # SNAPSHOT.md
 
 Architecture blueprint of ShadowMountPlus (zstd fork). Read this first instead of scanning
-the repo. Last updated: 2026-11-27 (synced with drakmor/1.7 `0b56a1c`).
+the repo. Last updated: 2026-11-29 (drakmor 1.8 merged on top of 1.7 + ampr-emu-ng).
 
 ## What it is
 Background payload (`shadowmountplus.elf`) for jailbroken PS5: discovers PS4/PS5 game
 folders and disk images (`.ffpkg` UFS, `.exfat`, `.ffpfs`/`.ffpfsc` PFS) on internal/USB/M.2
 storage, mounts and registers them, prepares fakelib/backports at launch, installs PKGs,
-and serves a web UI + JSON API. ~46k lines of C in `src/`, headers in `include/`.
+and serves a web UI + JSON API. ~53k lines of C in `src/`, headers in `include/`.
 
 ## Repository layout
 | Path | Contents |
@@ -41,6 +41,10 @@ and serves a web UI + JSON API. ~46k lines of C in `src/`, headers in `include/`
 - **Game launch / runtime:** `sm_game_lifecycle`, `sm_fakelib` (backport fakelib overlay,
   global fakelib, emulator replacement cache), `sm_ampr_updater` (AMPR + ampr-emu-ng
   auto-update over HTTPS), `sm_fan`, `sm_mdbg` (game error monitoring).
+- **PS4 profiles (1.8):** `sm_ps4_profiles` (per-game Pro/boost/8 GB/120 Hz/GPU clock, `profiles.ini`),
+  `sm_ps4_memory`, `sm_ps4_video` (+ `sm_ps4_*.S` bridges, `.inc` offset tables), `sm_dynlib`.
+- **Game patches & cheats (1.8):** `sm_game_patches`, `sm_patch_xml`, `sm_patch_index`,
+  `sm_patch_sources` (catalog downloads), `sm_cheat_formats`; cheat API in `sm_api_service`.
 - **ShellCore integration:** `sm_shellcore_hooks`, `sm_shellcore_remote`,
   `sm_shellcore_service`, `sm_shellcore_flags`, `sm_shellcore_offsets`, `sm_self`, `sm_kstuff`.
 - **Network / UI:** `sm_api_service` (largest file: HTTP API via libmicrohttpd),

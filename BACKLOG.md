@@ -3,6 +3,9 @@
 Found bugs, stubs, ideas and multi-session work. Keep `> RESUME HERE` current.
 
 > **RESUME HERE**
+> - 2026-11-29: merged drakmor `1.8` (unreleased: PS4 profiles, XML patches, cheats, child mode)
+>   on top of 1.7 + ampr-emu-ng, conflicts resolved like `claude/uppdatera-bl9reo` (a1b277b),
+>   plus our memmem/CMake fixes. Host tests pass; verify PS5 CI and test on console.
 > - Last done: Trail-code wired into Claude Code (`trail init --agents claude`): SessionStart
 >   hook in `.claude/settings.json`, `.trail/` committed (learnings go to `.trail/learnings/`).
 > - 2026-11-27: CI fixed: workflow uses apt CMake 3.28 (runner CMake 4.5 broke json-c configure);
@@ -30,6 +33,7 @@ Found bugs, stubs, ideas and multi-session work. Keep `> RESUME HERE` current.
 - Show the detected AMPR runtime (upstream / ng, version) per game in the web UI.
 
 ## Done
+- 2026-11-29: Merged drakmor/1.8 (77c88f1) into this branch.
 - 2026-11-27: CI: distro CMake in `.github/workflows/ps5.yml`; replaced memmem in `src/sm_filesystem.c`.
 - 2026-11-27: Merged drakmor/1.7 `0b56a1c` (Brazilian Portuguese translation fix).
 - 2026-11-10: `trail init --agents claude` run; `.claude/settings.json` + `.trail/` committed.

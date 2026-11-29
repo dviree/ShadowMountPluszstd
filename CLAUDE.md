@@ -32,7 +32,8 @@ Update all three memory files before the final commit:
 ## Project facts
 - PS5 homebrew payload (C, gnu11), built with the PS5 payload SDK (`prospero-clang`).
   The SDK is NOT available in the cloud container: `make` won't work there.
-- Upstream: `drakmor/ShadowMountPlus` (branch `1.7`). Extra remote for ampr-emu-ng work:
+- Upstream: `drakmor/ShadowMountPlus`. This branch carries both `1.7` (default) and the
+  unreleased `1.8` (merged 2026-11-29 at the user's request); merge new commits from both. Extra remote for ampr-emu-ng work:
   `quer3q/ShadowMountPlus` (branch `ampr-emu-ng`).
 - zstd decompression lives in the external `quer3q/ampr-emu-ng` (`libSceAmpr.sprx`),
   not in this repo. This repo only mounts games and manages that emulator file.
