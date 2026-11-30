@@ -36,7 +36,7 @@ Update all three memory files before the final commit:
   unreleased `1.8` (merged 2026-11-29 at the user's request); merge new commits from both. Extra remote for ampr-emu-ng work:
   `quer3q/ShadowMountPlus` (branch `ampr-emu-ng`).
 - Payload Manager (`PAYLOAD_MANAGER.md`) only gets builds pushed to branch `1.7` (version
-  `1.7.0-dev.<run>.<attempt>`). Work on the session branch, then fast-forward `1.7` to it
+  `1.8.0-dev.<run>.<attempt>`). Work on the session branch, then fast-forward `1.7` to it
   when the user wants a release; the work branch alone never reaches the console.
 - zstd decompression lives in the external `quer3q/ampr-emu-ng` (`libSceAmpr.sprx`),
   not in this repo. This repo only mounts games and manages that emulator file.
