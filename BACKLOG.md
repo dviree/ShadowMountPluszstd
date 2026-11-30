@@ -3,6 +3,8 @@
 Found bugs, stubs, ideas and multi-session work. Keep `> RESUME HERE` current.
 
 > **RESUME HERE**
+> - 2026-11-30: `1.7` fast-forwarded to the work branch (user asked) so Payload Manager publishes
+>   1.8 + zstd; it had been stuck on `1.7.0-dev.1.1` because only `1.7` pushes publish.
 > - 2026-11-29: merged drakmor `1.8` (unreleased: PS4 profiles, XML patches, cheats, child mode)
 >   on top of 1.7 + ampr-emu-ng, conflicts resolved like `claude/uppdatera-bl9reo` (a1b277b),
 >   plus our memmem/CMake fixes. Host tests and PS5 CI pass (run 8, `b7210d8`); test on console.
