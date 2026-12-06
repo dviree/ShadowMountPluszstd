@@ -9,6 +9,7 @@ static int writes, attaches, dispatches, profile_syncs;
 static bool bridge_locked;
 static bool fail_bridge_lock;
 static int bridge_unmaps;
+static bool profile_available = true;
 static uintptr_t fail_address;
 static int fail_writes;
 static bool fail_disarm;
@@ -64,6 +65,7 @@ const char *sm_shellcore_target_name(sm_shellcore_target_t target) {
   assert(target < SM_SHELLCORE_TARGET_COUNT);
   return "test";
 }
+bool sm_shellcore_remote_profile_available(void) { return profile_available; }
 bool sm_shellcore_remote_resolve(pid_t pid, sm_shellcore_remote_t *remote) {
   assert(attached && pid == current_pid);
   if (resolve_fail)
@@ -207,6 +209,11 @@ static void install(void) {
 }
 
 int main(void) {
+  profile_available = false;
+  assert(!sm_shellcore_hooks_start());
+  assert(!attached && attaches == 0 && writes == 0);
+  profile_available = true;
+
   // Healthy hooks do not attach, patch or rewrite the cave.
   reset();
   assert(sm_shellcore_hooks_refresh());

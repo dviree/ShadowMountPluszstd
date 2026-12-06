@@ -624,6 +624,9 @@ static bool resolve_bridge_mapping(pid_t pid,
 }
 
 static bool install_hooks_for_pid(pid_t pid) {
+  if (!sm_shellcore_remote_profile_available())
+    return false;
+
   const size_t base_blob_size =
       (size_t)(sm_shellcore_bridge_base_end -
                sm_shellcore_bridge_blob_start);
