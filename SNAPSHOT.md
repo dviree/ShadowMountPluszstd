@@ -1,7 +1,7 @@
 # SNAPSHOT.md
 
 Architecture blueprint of ShadowMountPlus (zstd fork). Read this first instead of scanning
-the repo. Last updated: 2026-11-29 (drakmor 1.8 merged on top of 1.7 + ampr-emu-ng).
+the repo. Last updated: 2026-12-06 (drakmor 1.7 `9655b9d` + 1.8 + ampr-emu-ng).
 
 ## What it is
 Background payload (`shadowmountplus.elf`) for jailbroken PS5: discovers PS4/PS5 game
@@ -46,7 +46,7 @@ and serves a web UI + JSON API. ~53k lines of C in `src/`, headers in `include/`
 - **Game patches & cheats (1.8):** `sm_game_patches`, `sm_patch_xml`, `sm_patch_index`,
   `sm_patch_sources` (catalog downloads), `sm_cheat_formats`; cheat API in `sm_api_service`.
 - **ShellCore integration:** `sm_shellcore_hooks`, `sm_shellcore_remote`,
-  `sm_shellcore_service`, `sm_shellcore_flags`, `sm_shellcore_offsets`, `sm_self`, `sm_kstuff`.
+  `sm_shellcore_service`, `sm_shellcore_flags`, `sm_shellcore_offsets` (per firmware and kit: Retail/DevKit/TestKit), `sm_self`, `sm_kstuff`.
 - **Network / UI:** `sm_api_service` (largest file: HTTP API via libmicrohttpd),
   `sm_icon_thumb`, `sm_shell_icon`, `sm_smb` + `sm_vfs` (SMB2/3 via libsmb2), `sm_socket_io`.
 - **Misc:** `sm_log`, `sm_l10n`, `sm_runtime` (signals), `sm_time`, `sm_hash`, `sm_path_utils`.

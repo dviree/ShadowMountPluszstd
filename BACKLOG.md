@@ -3,6 +3,8 @@
 Found bugs, stubs, ideas and multi-session work. Keep `> RESUME HERE` current.
 
 > **RESUME HERE**
+> - 2026-12-06: merged drakmor/1.7 `9655b9d` (DevKit/TestKit ShellCore offsets, json-c CMake 4.5
+>   fix). Our CI CMake workaround is now redundant for json-c but kept; could be removed later.
 > - 2026-11-30: `1.7` fast-forwarded to the work branch (user asked); Payload Manager now serves
 >   `1.8.0-dev.12.1` (commit 7a86f82). It had been stuck on `1.7.0-dev.1.1` (only `1.7` publishes).
 > - 2026-11-29: merged drakmor `1.8` (unreleased: PS4 profiles, XML patches, cheats, child mode)
@@ -35,6 +37,7 @@ Found bugs, stubs, ideas and multi-session work. Keep `> RESUME HERE` current.
 - Show the detected AMPR runtime (upstream / ng, version) per game in the web UI.
 
 ## Done
+- 2026-12-06: Merged drakmor/1.7 `9655b9d` (DevKit/TestKit offsets + json-c CMake 4.5 fix).
 - 2026-11-29: Merged drakmor/1.8 (77c88f1) into this branch.
 - 2026-11-27: CI: distro CMake in `.github/workflows/ps5.yml`; replaced memmem in `src/sm_filesystem.c`.
 - 2026-11-27: Merged drakmor/1.7 `0b56a1c` (Brazilian Portuguese translation fix).
